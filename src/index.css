@@ -23,25 +23,21 @@ a:hover {
 }
 
 html, body, #root {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
   margin: 0;
   padding: 0;
 }
 
 body {
   min-height: 100vh;
-  width: 100vw;
-  margin: 0;
-  padding: 0;
   position: relative;
 }
 
 #root {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   background-image: url('./assets/1640341864_26-abrakadabra-fun-p-fon-igrushki-dlya-detei-27.jpg');
   background-size: cover;
   background-position: center;
@@ -61,6 +57,10 @@ body {
   #root > * {
     padding: 0;
     margin-top: 0;
+  }
+
+  #root .info-card {
+    min-width: 0;
   }
 }
 
