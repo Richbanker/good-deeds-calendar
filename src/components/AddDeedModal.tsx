@@ -45,6 +45,7 @@ export default function AddDeedModal({
       setIcon("");
       setText("");
     }
+    if (!isOpen) setShowEmojiPicker(false);
   }, [existingDeed, isOpen]);
 
   // Скрывать emoji picker при клике вне
@@ -96,9 +97,22 @@ export default function AddDeedModal({
           ))}
         </div>
 
-        <div style={{ position: "relative" }}>
+        <div
+          style={{ position: "relative" }}
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setShowEmojiPicker(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && showEmojiPicker) {
+              iconInputRef.current?.focus();
+              setShowEmojiPicker(false);
+              event.stopPropagation();
+            }
+          }}
+        >
           <input
             type="text"
+            aria-label="Иконка доброго дела"
             placeholder="Иконка (например 🌸)"
             value={icon}
             maxLength={2}
@@ -138,10 +152,9 @@ export default function AddDeedModal({
                   }}
                   onClick={() => {
                     setIcon(emoji);
-                    setShowEmojiPicker(false);
                     iconInputRef.current?.focus();
+                    setShowEmojiPicker(false);
                   }}
-                  tabIndex={-1}
                 >
                   {emoji}
                 </button>
@@ -151,6 +164,7 @@ export default function AddDeedModal({
         </div>
         <input
           type="text"
+          aria-label="Текст доброго дела"
           placeholder="Своё доброе дело..."
           value={text}
           maxLength={40}
