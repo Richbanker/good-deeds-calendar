@@ -1,5 +1,7 @@
 # Good Deeds Calendar
 
+[![Просмотры README](https://vbr.nathanchung.dev/badge?page_id=Richbanker.good-deeds-calendar&text=README_Views)](https://github.com/Richbanker/good-deeds-calendar)
+
 Telegram Mini App для ежедневного учёта добрых поступков. Пользователь отмечает события в календаре, выбирает эмодзи и сохраняет историю непосредственно на устройстве.
 
 ## Демо
@@ -34,7 +36,7 @@ React-компоненты отвечают за календарь и форм�
 ```bash
 git clone https://github.com/Richbanker/good-deeds-calendar.git
 cd good-deeds-calendar
-npm install
+npm ci
 npm run dev
 ```
 
@@ -62,3 +64,11 @@ npm run build
 ## Статус
 
 Pet project / Telegram Mini App. Проект пригоден для дальнейшего развития: синхронизации данных между устройствами, авторизации пользователя и подключения backend-хранилища.
+
+## Вклад и обратная связь
+
+Будем рады вашим идеям, багрепортам и pull-request!
+
+## Лицензия
+
+MIT
