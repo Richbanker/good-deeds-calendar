@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Calendar from "./components/Calendar";
 import AddDeedModal from "./components/AddDeedModal";
 import { useAppStore } from "./store/useAppStore";
@@ -6,38 +6,40 @@ import { getToday, formatDate } from "./utils/dateUtils";
 import "./App.css";
 
 export default function App() {
-  const today = getToday();
+  const [today, setToday] = useState(getToday);
+
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const timeout = window.setTimeout(() => setToday(getToday()), nextMidnight.getTime() - now.getTime() + 100);
+    return () => window.clearTimeout(timeout);
+  }, [today.year, today.month, today.day]);
   const deeds = useAppStore((s) => s.deeds);
   const addDeed = useAppStore((s) => s.addDeed);
   const removeDeed = useAppStore((s) => s.removeDeed);
 
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   const year = today.year;
   const month = today.month;
 
   const handleDayClick = (day: number) => {
-    setSelectedDay(day);
+    setSelectedDate(formatDate(year, month, day));
     setModalOpen(true);
   };
 
   const handleSaveDeed = (icon: string, text: string) => {
-    if (selectedDay) {
-      const date = formatDate(year, month, selectedDay);
-      addDeed({ date, icon, text });
+    if (selectedDate) {
+      addDeed({ date: selectedDate, icon, text });
     }
   };
 
   const handleRemoveDeed = () => {
-    if (selectedDay) {
-      const date = formatDate(year, month, selectedDay);
-      removeDeed(date);
+    if (selectedDate) {
+      removeDeed(selectedDate);
     }
   };
-
-  const selectedDate =
-    selectedDay !== null ? formatDate(year, month, selectedDay) : null;
   const existingDeed = selectedDate ? deeds[selectedDate] : null;
 
   return (
