@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import type { GoodDeed } from "../store/useAppStore";
 
 interface AddDeedModalProps {
@@ -36,6 +36,17 @@ export default function AddDeedModal({
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const emojiPickerRef = useRef<HTMLDivElement>(null);
   const iconInputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    dialogRef.current?.focus();
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (existingDeed) {
@@ -80,8 +91,13 @@ export default function AddDeedModal({
 
   return (
     <div className="modal-overlay">
-      <div className="modal">
-        <h2>{existingDeed ? "Редактировать/удалить" : "Новое доброе дело"}</h2>
+      <div className="modal" ref={dialogRef} tabIndex={-1} role="dialog" aria-labelledby={titleId} onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}>
+        <h2 id={titleId}>{existingDeed ? "Редактировать/удалить" : "Новое доброе дело"}</h2>
 
         <div className="preset-deeds">
           {PRESET_DEEDS.map((deed, idx) => (
