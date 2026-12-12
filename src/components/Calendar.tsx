@@ -88,6 +88,8 @@ export default function Calendar({
           return (
             <button
               key={index}
+              type="button"
+              aria-current={isToday ? "date" : undefined}
               aria-label={dateLabel + (deed ? ", доброе дело записано" : "")}
               onClick={() => onDayClick(day)}
               className={`calendar-cell ${isToday ? "today" : ""} ${deed ? "has-deed" : ""}`}
