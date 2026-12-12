@@ -9,11 +9,32 @@ export default function App() {
   const [today, setToday] = useState(getToday);
 
   useEffect(() => {
-    const now = new Date();
-    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const timeout = window.setTimeout(() => setToday(getToday()), nextMidnight.getTime() - now.getTime() + 100);
-    return () => window.clearTimeout(timeout);
-  }, [today.year, today.month, today.day]);
+    let timeout: number | undefined;
+    const syncDate = () => {
+      window.clearTimeout(timeout);
+      const current = getToday();
+      setToday((previous) =>
+        previous.year === current.year && previous.month === current.month && previous.day === current.day
+          ? previous
+          : current
+      );
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timeout = window.setTimeout(syncDate, nextMidnight.getTime() - now.getTime() + 100);
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") syncDate();
+    };
+
+    syncDate();
+    window.addEventListener("focus", syncDate);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("focus", syncDate);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
   const deeds = useAppStore((s) => s.deeds);
   const addDeed = useAppStore((s) => s.addDeed);
   const removeDeed = useAppStore((s) => s.removeDeed);
