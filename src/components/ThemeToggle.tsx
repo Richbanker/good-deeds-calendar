@@ -10,8 +10,9 @@ export default function ThemeToggle() {
     } catch {
       // Storage can be blocked in private browsing modes.
     }
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const dark = saved === 'dark' || (saved === null && prefersDark);
+    const prefersDark = typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = saved === 'dark' || (saved !== 'light' && prefersDark);
     document.documentElement.classList.toggle('dark', dark);
     setIsDark(dark);
   }, []);
@@ -31,7 +32,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
+      aria-label="Тёмная тема"
       aria-pressed={isDark}
       onClick={toggleTheme}
       className="fixed top-4 right-4 z-50 bg-white dark:bg-gray-800 border dark:border-gray-600 text-gray-800 dark:text-gray-200 px-3 py-2 rounded-xl shadow-md hover:scale-105 active:scale-95 transition"
